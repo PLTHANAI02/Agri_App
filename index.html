@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExampleAgri - Premium Agricultural Products</title>
+    <meta name="description" content="Premium quality agricultural products delivered fresh from our farms to your table. Explore tomatoes, potatoes, peas, grapes and more.">
+    <link rel="stylesheet" href="Agri.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.462.0/lucide.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+    
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-gradient"></div>
+        <div class="hero-content">
+            <div class="hero-inner">
+                <div class="hero-badge">
+                    <i data-lucide="leaf"></i>
+                    100% Organic & Fresh
+                </div>
+                
+                <div class="hero-text">
+                    <h1>Example<span class="highlight">Agri</span></h1>
+                    <p>Premium quality agricultural products delivered fresh from our farms to your table</p>
+                </div>
+                
+                <div class="hero-features">
+                    <div class="feature">
+                        <i data-lucide="truck"></i>
+                        <span>Fresh Delivery</span>
+                    </div>
+                    <div class="feature">
+                        <i data-lucide="shield"></i>
+                        <span>Quality Assured</span>
+                    </div>
+                    <div class="feature">
+                        <i data-lucide="star"></i>
+                        <span>Premium Grade</span>
+                    </div>
+                </div>
+                
+                <button class="hero-cta" onclick="scrollToProducts()">
+                    Explore Our Products
+                </button>
+            </div>
+        </div>
+        <div class="hero-fade"></div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Premium Products</h2>
+                <p>Fresh from our farms to your table</p>
+            </div>
+            
+            <div class="products-grid">
+                <div class="product-card" data-product="Fresh Tomatoes">
+                    <div class="product-image">
+                        <img src="src/assets/tomato.jpg" alt="Fresh Tomatoes">
+                        <div class="product-badge">
+                            <i data-lucide="leaf"></i>
+                            Fresh
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3>Fresh Tomatoes</h3>
+                        <p>Juicy, vine-ripened tomatoes perfect for cooking and salads</p>
+                        <div class="product-meta">
+                            <span class="category">Vegetables</span>
+                            <span class="origin">Origin: Local Farm</span>
+                        </div>
+                        <button class="product-btn" onclick="openModal('Fresh Tomatoes')">
+                            <i data-lucide="shopping-cart"></i>
+                            Inquire Now
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-product="Fresh Potatoes">
+                    <div class="product-image">
+                        <img src="src/assets/potatoes.jpg" alt="Fresh Potatoes">
+                        <div class="product-badge">
+                            <i data-lucide="leaf"></i>
+                            Fresh
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3>Fresh Potatoes</h3>
+                        <p>Premium quality potatoes, perfect for all your cooking needs</p>
+                        <div class="product-meta">
+                            <span class="category">Vegetables</span>
+                            <span class="origin">Origin: Local Farm</span>
+                        </div>
+                        <button class="product-btn" onclick="openModal('Fresh Potatoes')">
+                            <i data-lucide="shopping-cart"></i>
+                            Inquire Now
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-product="Fresh Peas">
+                    <div class="product-image">
+                        <img src="src/assets/peas.jpg" alt="Fresh Peas">
+                        <div class="product-badge">
+                            <i data-lucide="leaf"></i>
+                            Fresh
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3>Fresh Peas</h3>
+                        <p>Sweet and tender green peas, harvested at peak freshness</p>
+                        <div class="product-meta">
+                            <span class="category">Vegetables</span>
+                            <span class="origin">Origin: Local Farm</span>
+                        </div>
+                        <button class="product-btn" onclick="openModal('Fresh Peas')">
+                            <i data-lucide="shopping-cart"></i>
+                            Inquire Now
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-product="Fresh Grapes">
+                    <div class="product-image">
+                        <img src="src/assets/grapes.jpg" alt="Fresh Grapes">
+                        <div class="product-badge">
+                            <i data-lucide="leaf"></i>
+                            Fresh
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3>Fresh Grapes</h3>
+                        <p>Sweet and juicy grapes, perfect for snacking or cooking</p>
+                        <div class="product-meta">
+                            <span class="category">Fruits</span>
+                            <span class="origin">Origin: Local Farm</span>
+                        </div>
+                        <button class="product-btn" onclick="openModal('Fresh Grapes')">
+                            <i data-lucide="shopping-cart"></i>
+                            Inquire Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inquiry Modal -->
+    <div id="inquiryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>
+                    <i data-lucide="mail"></i>
+                    Product Inquiry
+                </h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-description">
+                    Interested in <span id="productName" class="product-highlight"></span>? 
+                    Fill out your details and we'll get back to you.
+                </p>
+                
+                <form id="inquiryForm" class="inquiry-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>
+                                <i data-lucide="user"></i>
+                                First Name
+                            </label>
+                            <input type="text" name="firstName" placeholder="John" required>
+                            <span class="error-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" name="lastName" placeholder="Doe" required>
+                            <span class="error-message"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <i data-lucide="mail"></i>
+                            Email
+                        </label>
+                        <input type="email" name="email" placeholder="john.doe@example.com" required>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <i data-lucide="phone"></i>
+                            Mobile Number
+                        </label>
+                        <input type="tel" name="mobile" placeholder="+1 (555) 123-4567" required>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Submit Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content success-content">
+            <div class="success-icon">
+                <i data-lucide="check-circle"></i>
+            </div>
+            <h3>Details Submitted Successfully!</h3>
+            <p>Details have been submitted to the admin. We will reach out to you at the earliest convenience.</p>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="toast-content">
+            <h4>Inquiry Submitted!</h4>
+            <p>We'll reach out to you at the earliest convenience.</p>
+        </div>
+    </div>
+
+    <script src="Agri.js"></script>
+</body>
+</html>
